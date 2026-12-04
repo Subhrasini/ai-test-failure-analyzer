@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example.ai'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    // HTTP client used to call the LLM endpoint
+    implementation 'io.rest-assured:rest-assured:5.4.0'
+    implementation 'org.json:json:20240303'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.13'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    // Example wiring dependencies (TestNG + Allure) -- only needed if you use
+    // the classes under src/test/java/.../example
+    testImplementation 'org.testng:testng:7.10.2'
+    testImplementation 'io.qameta.allure:allure-java-commons:2.29.0'
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Forward AI-related config from Gradle properties / environment variables
+    // to the JVM running the tests. Never hardcode real secrets here.
+    systemProperty 'ai.enabled', findProperty('ai.enabled') ?: System.getenv('AI_ENABLED') ?: 'false'
+    systemProperty 'ai.apiKey', findProperty('ai.apiKey') ?: System.getenv('AI_API_KEY') ?: ''
+    systemProperty 'ai.endpoint', findProperty('ai.endpoint') ?: System.getenv('AI_ENDPOINT') ?: ''
+    systemProperty 'ai.model', findProperty('ai.model') ?: System.getenv('AI_MODEL') ?: ''
+    systemProperty 'ai.proxyHost', findProperty('ai.proxyHost') ?: System.getenv('AI_PROXY_HOST') ?: ''
+    systemProperty 'ai.proxyPort', findProperty('ai.proxyPort') ?: System.getenv('AI_PROXY_PORT') ?: '3128'
+}
+

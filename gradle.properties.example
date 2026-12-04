@@ -1,0 +1,21 @@
+# Copy this file to gradle.properties and fill in your own values.
+# NEVER commit the real gradle.properties file with actual secrets in it.
+
+# Master switch - everything is a no-op until this is true
+ai.enabled=false
+
+# Your LLM provider's API key (OpenAI, Azure OpenAI, internal gateway, etc.)
+ai.apiKey=
+
+# Full URL to an OpenAI-compatible chat-completions endpoint
+# e.g. https://api.openai.com/v1/chat/completions
+ai.endpoint=
+
+# Model name as expected by your provider, e.g. gpt-4o-mini, llama-3.3-70b, etc.
+ai.model=
+
+# Optional - only needed if your LLM endpoint is reachable solely through a
+# corporate/forward proxy
+ai.proxyHost=
+ai.proxyPort=3128
+
